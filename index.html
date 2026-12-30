@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imran Cloth Store | Chirakute Bazar, Dhubri, Assam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Header & Nav */
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #fff;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #e94560;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.8)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 90px 20px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #ddd;
+        }
+        .btn {
+            display: inline-block;
+            background: #e94560;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #c8334d;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp {
+            background: #25D366;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe57;
+        }
+        /* Filter Section */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #1a1a2e;
+            background: #fff;
+            color: #1a1a2e;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .badge {
+            display: inline-block;
+            background: #ffeaa7;
+            color: #d35400;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 15px;
+        }
+        .card .btn-whatsapp {
+            text-align: center;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        /* About / Location */
+        .info-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-top: 50px;
+            text-align: center;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .info-item h4 {
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: #ccc;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 50px;
+        }
+        footer a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Imran <span>Cloth Store</span></div>
+        <nav>
+            <a href="#home">होम</a>
+            <a href="#collection">कलेक्शन</a>
+            <a href="#contact">संपर्क / पता</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Imran Cloth Store में आपका स्वागत है</h1>
+        <p>चिरागकुटी बाजार, धुबरी जिला, असम की सबसे भरोसेमंद और बड़ी कपड़ों की दुकान। यहाँ आपको हाई-क्वालिटी <strong>जींस, गर्ल्स कलेक्शन</strong>, और <strong>गर्मी व सर्दी (Summer & Winter)</strong> दोनों मौसम के बेहतरीन कपड़े मिलते हैं।</p>
+        <a href="https://wa.me/916000267853?text=Hello%20Imran%20Cloth%20Store%2C%20mujhe%20kapde%20ke%20bare%20me%20jankari%20chahiye." target="_blank" class="btn btn-whatsapp">WhatsApp पर ऑर्डर करें</a>
+    </section>
+
+    <!-- Products Section -->
+    <div class="container" id="collection">
+        <h2 class="section-title">हमारा खास कलेक्शन</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">सभी (All)</button>
+            <button class="filter-btn" onclick="filterProducts('jeans', this)">जींस (Jeans)</button>
+            <button class="filter-btn" onclick="filterProducts('girls', this)">गर्ल्स कलेक्शन</button>
+            <button class="filter-btn" onclick="filterProducts('summer', this)">गर्मी (Summer)</button>
+            <button class="filter-btn" onclick="filterProducts('winter', this)">सर्दी (Winter)</button>
+        </div>
+
+        <div class="grid" id="product-grid">
+            <!-- Products will load here via JS -->
+        </div>
+    </div>
+
+    <!-- Store Info / Location -->
+    <div class="container" id="contact">
+        <div class="info-box">
+            <h2 class="section-title">दुकान की जानकारी और पता</h2>
+            <p>बेहतरीन क्वालिटी और सही दाम के लिए आज ही हमारी दुकान पर पधारें या WhatsApp पर संपर्क करें।</p>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>📍 पता (Location)</h4>
+                    <p>Chirakute Bazar, Dhubri District, Assam</p>
+                </div>
+                <div class="info-item">
+                    <h4>📞 WhatsApp / Call</h4>
+                    <p><a href="https://wa.me/916000267853" target="_blank" style="color:#25D366; font-weight:bold; text-decoration:none;">+91 6000267853</a></p>
+                </div>
+                <div class="info-item">
+                    <h4>✨ खासियत (Quality)</h4>
+                    <p>High Quality Jeans, Girls Wear, Summer & Winter Collection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 <strong>Imran Cloth Store</strong> | Chirakute Bazar, Dhubri, Assam</p>
+        <p style="margin-top: 8px;">ऑर्डर के लिए WhatsApp करें: <a href="https://wa.me/916000267853" target="_blank">+91 6000267853</a></p>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "916000267853";
+
+        const products = [
+            {
+                name: "Premium Slim Fit Jeans",
+                category: "jeans",
+                season: "All Season",
+                price: "₹899",
+                desc: "हाई-क्वालिटी स्ट्रेचेबल डेनिम जींस, आरामदायक फिटिंग।",
+                img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Stylish Girls Kurti Set",
+                category: "girls",
+                season: "Summer",
+                price: "₹699",
+                desc: "गर्मी के लिए हल्का और शानदार कॉटन कुर्ती सेट।",
+                img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Winter Warm Hoodie",
+                category: "winter",
+                season: "Winter",
+                price: "₹999",
+                desc: "सर्दी से बचाने वाली सॉफ्ट और गर्म प्रीमियम हुडी।",
+                img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Summer Cotton T-Shirt",
+                category: "summer",
+                season: "Summer",
+                price: "₹399",
+                desc: "पसीना सोखने वाली 100% कॉटन टी-शर्ट, डेली वेयर के लिए बेस्ट।",
+                img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Girls High-Waist Denim Jeans",
+                category: "girls",
+                season: "All Season",
+                price: "₹849",
+                desc: "ट्रेंडी हाई-वेस्ट डेनिम जींस, मजबूत और टिकाऊ कपड़ा।",
+                img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Heavy Winter Puffer Jacket",
+                category: "winter",
+                season: "Winter",
+                price: "₹1,499",
+                desc: "तेज ठंड के लिए स्टाइलिश और गर्म पफर जैकेट।",
+                img: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        function displayProducts(items) {
+            const grid = document.getElementById("product-grid");
+            grid.innerHTML = "";
+            items.forEach(item => {
+                const msg = encodeURIComponent(`Hello Imran Cloth Store, mujhe "${item.name}" (${item.price}) order karna hai.`);
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+                grid.innerHTML += `
+                    <div class="card">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="card-body">
+                            <div>
+                                <span class="badge">${item.season} • High Quality</span>
+                                <h3>${item.name}</h3>
+                                <p>${item.desc}</p>
+                            </div>
+                            <div>
+                                <div class="price">${item.price}</div>
+                                <a href="${waLink}" target="_blank" class="btn btn-whatsapp">WhatsApp से खरीदें</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category, btnElement) {
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            btnElement.classList.add("active");
+
+            if (category === "all") {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => 
+                    p.category === category || p.season.toLowerCase() === category
+                );
+                displayProducts(filtered);
+            }
+        }
+
+        // Initial Load
+        displayProducts(products);
+    </script>
+</body>
+</html>
